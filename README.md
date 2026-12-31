@@ -17,7 +17,7 @@ Women's ethnic wear shop. React, TypeScript, Vite and Tailwind.
 
 ## Pictures
 
-The pictures in `public/images/` are placeholders and are not in this repository, so a fresh copy shows empty boxes until pictures are added.
+The pictures in `public/images/` are WebP placeholders. After adding or changing product pictures, run `node scripts/small-images.mjs` to make the phone-size copies.
 
 ## Before launch
 

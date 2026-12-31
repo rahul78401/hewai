@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type InputHTMLAttributes } from 'react'
 import { Link } from 'react-router'
 import { Crumbs, Empty } from '../components/ui'
-import { picture, rupees } from '../data/catalog'
+import { picture, rupees, smallImage } from '../data/catalog'
 import { useStore, useTitle } from '../lib/store'
 
 function Field({ label, wide, ...rest }: { label: string; wide?: boolean } & InputHTMLAttributes<HTMLInputElement>) {
@@ -38,7 +38,7 @@ export default function Checkout() {
         </div>
         <aside className="self-start bg-sand p-6 lg:sticky lg:top-24">
           <h2 className="mb-4 text-lg font-medium">Your order</h2>
-          <ul className="space-y-4">{lines.map(({ product: p, size, qty }) => <li key={p.id + size} className="flex gap-3"><img src={p.images[0]} alt="" className="w-16 self-start" width={1000} height={1270} /><div className="flex-1"><Link to={`/product/${p.slug}`} className="line-clamp-2">{p.title}</Link><p className="mt-1 text-xs text-soft">Size {size}, quantity {qty}</p></div><span>{rupees(p.price * qty)}</span></li>)}</ul>
+          <ul className="space-y-4">{lines.map(({ product: p, size, qty }) => <li key={p.id + size} className="flex gap-3"><img src={smallImage(p.images[0])} alt="" className="w-16 self-start" width={1000} height={1270} /><div className="flex-1"><Link to={`/product/${p.slug}`} className="line-clamp-2">{p.title}</Link><p className="mt-1 text-xs text-soft">Size {size}, quantity {qty}</p></div><span>{rupees(p.price * qty)}</span></li>)}</ul>
           <dl className="mt-6 space-y-2 border-t border-black/10 pt-4">
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{rupees(subtotal)}</dd></div>
             <div className="flex justify-between"><dt>Shipping</dt><dd>{shipping ? rupees(shipping) : 'Free'}</dd></div>

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Flower2, Ruler, Shirt, Truck } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import { Row, SectionHead } from '../components/ui'
-import { CATEGORIES, percentOff, picture, productById, PRODUCTS, type Product } from '../data/catalog'
+import { CATEGORIES, percentOff, picture, productById, PRODUCTS, srcSet, type Product } from '../data/catalog'
 import { useStore, useTitle } from '../lib/store'
 
 const STRIP = ['sari-violet', 'wedding-orange', 'look-green', 'everyday-sari', 'lehenga-teal', 'look-violet']
@@ -118,7 +118,7 @@ export default function Home() {
           <Row title={<>Crafts <i>of</i> India</>} note="Shop by the way it was printed, woven or stitched">
             {CRAFT_ROW.map(([key, line, action, img]) => (
               <Link key={key} to={`/shop/all?craft=${key}`} className="group w-[68vw] shrink-0 snap-start sm:w-[calc((100%-3.75rem)/4.3)] sm:min-w-64">
-                <span className="block overflow-hidden"><img src={`/images/products/${img}.webp`} alt="" loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></span>
+                <span className="block overflow-hidden"><img src={`/images/products/${img}.webp`} srcSet={srcSet(`/images/products/${img}.webp`)} sizes="(min-width: 640px) 25vw, 68vw" alt="" loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></span>
                 <span className="mt-4 mb-1.5 block text-lg">{line}</span>
                 <span className="link-line group-hover:text-brand">{action}</span>
               </Link>

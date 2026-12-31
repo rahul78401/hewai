@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Minus, Plus, Search } from 'lucide-react'
-import { CATEGORIES, FREE_SHIPPING, PRODUCTS, picture, rupees, search } from '../data/catalog'
+import { CATEGORIES, FREE_SHIPPING, PRODUCTS, picture, rupees, search, smallImage } from '../data/catalog'
 import { useStore } from '../lib/store'
 import { Price } from './ProductCard'
 import { Sheet } from './ui'
@@ -39,7 +39,7 @@ export function BagPanel() {
         <ul className="px-5">
           {lines.map(({ product: p, size, qty }) => (
             <li key={p.id + size} className="flex gap-4 border-b border-line py-5">
-              <Link to={`/product/${p.slug}`} className="shrink-0"><img src={p.images[0]} alt="" className="w-24 object-cover" width={1000} height={1270} /></Link>
+              <Link to={`/product/${p.slug}`} className="shrink-0"><img src={smallImage(p.images[0])} alt="" className="w-24 object-cover" width={1000} height={1270} /></Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <Link to={`/product/${p.slug}`} className="line-clamp-2 leading-snug">{p.title}</Link>
                 <p className="my-1 text-xs text-soft">Size: {size}</p>
@@ -76,7 +76,7 @@ export function SearchPanel() {
         <p className="mb-4 text-soft" aria-live="polite">{q.trim() ? (found.length ? `${found.length} ${found.length === 1 ? 'item' : 'items'} found` : `Nothing found for "${q.trim()}". Try a colour, fabric or craft.`) : 'Just in'}</p>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-6">
           {show.map((p) => (
-            <li key={p.id}><Link to={`/product/${p.slug}`}><img src={p.images[0]} alt="" width={1000} height={1270} className="mb-2 w-full" /><span className="line-clamp-2 text-[13px]">{p.title}</span><span className="mt-1 block text-[13px]">{rupees(p.price)}</span></Link></li>
+            <li key={p.id}><Link to={`/product/${p.slug}`}><img src={smallImage(p.images[0])} alt="" width={1000} height={1270} className="mb-2 w-full" /><span className="line-clamp-2 text-[13px]">{p.title}</span><span className="mt-1 block text-[13px]">{rupees(p.price)}</span></Link></li>
           ))}
         </ul>
       </div>

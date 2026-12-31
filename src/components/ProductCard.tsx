@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { Heart } from 'lucide-react'
-import { CRAFTS, isSoldOut, percentOff, rupees, siblings, type Product } from '../data/catalog'
+import { CRAFTS, isSoldOut, percentOff, rupees, siblings, srcSet, type Product } from '../data/catalog'
 import { useStore } from '../lib/store'
 
 export function Swatch({ p, size = 18 }: { p: Product; size?: number }) {
@@ -38,8 +38,8 @@ export default function ProductCard({ p, className = '', eager }: { p: Product; 
     <article className={`group relative min-w-0 ${className}`}>
       <div className="relative aspect-[1000/1270] overflow-hidden bg-sand">
         <Link to={to} aria-label={p.title}>
-          <img src={p.images[0]} alt={p.title} loading={eager ? 'eager' : 'lazy'} width={1000} height={1270} className="size-full object-cover" />
-          <img src={p.images[1]} alt="" loading="lazy" width={1000} height={1270} className="absolute inset-0 hidden size-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block" />
+          <img src={p.images[0]} srcSet={srcSet(p.images[0])} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 48vw" alt={p.title} loading={eager ? 'eager' : 'lazy'} width={1000} height={1270} className="size-full object-cover" />
+          <img src={p.images[1]} srcSet={srcSet(p.images[1])} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 48vw" alt="" loading="lazy" width={1000} height={1270} className="absolute inset-0 hidden size-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block" />
         </Link>
         {(p.isNew || p.was > 0) && <span className="pointer-events-none absolute top-3 left-0 bg-white px-2 py-1 text-[11px] font-medium">{p.was > 0 ? `${percentOff(p)}% off` : 'New'}</span>}
         <WishButton p={p} className="absolute top-1 right-1 [&_svg]:drop-shadow-[0_0_3px_#fff]" />

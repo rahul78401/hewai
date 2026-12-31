@@ -82,6 +82,9 @@ export const isSoldOut = (p: Product, size: string) => {
 
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 export const percentOff = (p: Product) => (p.was ? Math.round((1 - p.price / p.was) * 100) : 0)
+/** Small and full size, so phones download the small one. Made by scripts/small-images.mjs. */
+export const smallImage = (src: string) => src.replace('.webp', '-s.webp')
+export const srcSet = (src: string) => `${smallImage(src)} 600w, ${src} 1000w`
 export const picture = (name: string) => `/images/editorial/${name}.webp`
 
 export const search = (q: string) => {

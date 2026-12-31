@@ -5,7 +5,7 @@ import { Stepper } from '../components/Panels'
 import ProductCard, { Price, Swatch, WishButton } from '../components/ProductCard'
 import SizeTable from '../components/SizeTable'
 import { Crumbs, Row, Sheet } from '../components/ui'
-import { CRAFTS, FABRICS, findCategory, findProduct, isSoldOut, OCCASIONS, productById, PRODUCTS, siblings, type Product } from '../data/catalog'
+import { CRAFTS, FABRICS, findCategory, findProduct, isSoldOut, OCCASIONS, productById, PRODUCTS, siblings, srcSet, type Product } from '../data/catalog'
 import { useStore, useTitle } from '../lib/store'
 import { NotFound } from './Other'
 
@@ -49,7 +49,7 @@ function Detail({ p }: { p: Product }) {
         {/* Phone: swipe. Laptop: the first picture stays while the others scroll. */}
         <div className="lg:hidden">
           <div className="no-bar flex snap-x snap-mandatory overflow-x-auto" onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-            {p.images.map((src, i) => <img key={src} src={src} alt={`${p.title}, picture ${i + 1}`} width={1000} height={1270} loading={i ? 'lazy' : 'eager'} className="w-full shrink-0 snap-center" />)}
+            {p.images.map((src, i) => <img key={src} src={src} srcSet={srcSet(src)} sizes="100vw" alt={`${p.title}, picture ${i + 1}`} width={1000} height={1270} loading={i ? 'lazy' : 'eager'} className="w-full shrink-0 snap-center" />)}
           </div>
           <div className="flex justify-center gap-1.5 py-3" aria-hidden="true">{p.images.map((s, i) => <span key={s} className={`h-0.5 w-7 ${i === slide ? 'bg-brand' : 'bg-line'}`} />)}</div>
         </div>

@@ -1,5 +1,6 @@
 // Builds the DUMMY catalogue (src/data/products.json + public/images/products).
 // Usage: node scripts/import-demo.mjs <folder with the raw feeds> [--images]
+// Then run scripts/small-images.mjs for the phone-size copies.
 // The pictures belong to Fabindia and are placeholders for design review only.
 import fs from 'node:fs'
 import path from 'node:path'
