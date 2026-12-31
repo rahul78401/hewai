@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
+  --color-paper: #f9f9f7;
+  --color-sand: #eeeee8;
+  --color-line: #dcdbd4;
+  --color-ink: #0d0c09;
+  --color-soft: #66645d;
+  --color-brand: #7d2a2a;
+  --color-brand-dark: #551818;
+  --color-brand-deep: #3a0f10;
+  --color-gold: #ecd08f;
+  --animate-drift: drift 90s linear infinite;
+  --animate-fade: fade 0.25s ease-out;
+  --animate-from-right: from-right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-from-left: from-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes from-right { from { transform: translateX(100%); } }
+  @keyframes from-left { from { transform: translateX(-100%); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-sm text-ink antialiased; }
+  button, summary, select, label { cursor: pointer; }
+  img { @apply bg-sand; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1760px] px-4 sm:px-8 xl:px-20; }
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility title { @apply font-serif text-[2rem] leading-tight font-medium sm:text-[2.5rem]; }
+@utility btn { @apply inline-flex h-11 items-center justify-center gap-2 border px-7 text-[13px] font-medium tracking-[0.06em] uppercase transition-colors; }
+@utility btn-line { @apply btn border-ink bg-transparent hover:bg-ink hover:text-paper; }
+@utility btn-brand { @apply btn border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark; }
+@utility btn-paper { @apply btn border-paper bg-paper text-ink hover:border-sand hover:bg-sand; }
+@utility link-line { @apply text-[13px] font-medium tracking-[0.04em] uppercase underline underline-offset-4 hover:text-brand; }
+@utility field { @apply h-12 w-full border border-line bg-white px-4 text-base outline-none focus:border-ink sm:text-sm; }
